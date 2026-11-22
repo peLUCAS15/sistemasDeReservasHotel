@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TelaReserva</class>
+ <widget class="QDialog" name="TelaReserva">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>680</width>
+    <height>580</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Realizar Reserva - Rede de Hoteis Paradise</string>
+  </property>
+  <widget class="QLabel" name="labelTitulo">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>15</y>
+     <width>640</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>13</pointsize>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignmentFlag::AlignCenter</set>
+   </property>
+   <property name="text">
+    <string>REALIZAR NOVA RESERVA</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelAtendente">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>45</y>
+     <width>620</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignmentFlag::AlignCenter</set>
+   </property>
+   <property name="text">
+    <string>Atendente responsavel:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelLocalidade">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>80</y>
+     <width>150</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Localidade:</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="comboBoxLocalidade">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>80</y>
+     <width>250</width>
+     <height>28</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelData">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>115</y>
+     <width>150</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Check-in (DD/MM/AAAA):</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEditDia">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>115</y>
+     <width>50</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>10</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEditMes">
+   <property name="geometry">
+    <rect>
+     <x>250</x>
+     <y>115</y>
+     <width>50</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>12</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEditAno">
+   <property name="geometry">
+    <rect>
+     <x>310</x>
+     <y>115</y>
+     <width>75</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>2026</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelDiarias">
+   <property name="geometry">
+    <rect>
+     <x>410</x>
+     <y>115</y>
+     <width>110</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Numero Diarias:</string>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="spinBoxDiarias">
+   <property name="geometry">
+    <rect>
+     <x>530</x>
+     <y>115</y>
+     <width>120</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="minimum">
+    <number>1</number>
+   </property>
+   <property name="maximum">
+    <number>365</number>
+   </property>
+   <property name="value">
+    <number>3</number>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelQuarto">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>150</y>
+     <width>150</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Tipo de Quarto:</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="comboBoxQuarto">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>150</y>
+     <width>460</width>
+     <height>28</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelDesconto">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>185</y>
+     <width>150</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Politica de Desconto:</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="comboBoxDesconto">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>185</y>
+     <width>250</width>
+     <height>28</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelNome">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>220</y>
+     <width>150</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Nome do Cliente:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEditNome">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>220</y>
+     <width>460</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Digite o nome completo do cliente</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelCpf">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>255</y>
+     <width>150</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>CPF do Cliente:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEditCpf">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>255</y>
+     <width>250</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Ex: 123.456.789-00</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButtonReservar">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>295</y>
+     <width>250</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="text">
+    <string>REALIZAR RESERVA</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButtonVoltar">
+   <property name="geometry">
+    <rect>
+     <x>460</x>
+     <y>295</y>
+     <width>190</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Voltar ao Menu</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelResumo">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>345</y>
+     <width>250</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="text">
+    <string>Resumo da Reserva:</string>
+   </property>
+  </widget>
+  <widget class="QTextEdit" name="textEditResumo">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>370</y>
+     <width>620</width>
+     <height>190</height>
+    </rect>
+   </property>
+   <property name="readOnly">
+    <bool>true</bool>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

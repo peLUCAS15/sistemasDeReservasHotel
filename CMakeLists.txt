@@ -11,6 +11,35 @@ qt_add_executable(sistemasDeReservaHotel
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    telalogin.cpp
+    telalogin.h
+    telalogin.ui
+    telaconsulta.cpp
+    telaconsulta.h
+    telaconsulta.ui
+    telareserva.cpp
+    telareserva.h
+    telareserva.ui
+    telapagamento.cpp
+    telapagamento.h
+    telapagamento.ui
+    telalistagem.cpp
+    telalistagem.h
+    telalistagem.ui
+    Atendente.h
+    Atendente.cpp
+    Cliente.h
+    Cliente.cpp
+    Data.h
+    Data.cpp
+    Quarto.h
+    Quarto.cpp
+    DescontoStrategy.h
+    DescontoStrategy.cpp
+    Reserva.h
+    Reserva.cpp
+    ControladorReservas.h
+    ControladorReservas.cpp
 )
 
 target_link_libraries(sistemasDeReservaHotel
