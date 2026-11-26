@@ -2,7 +2,6 @@
 #define RESERVA_H
 
 #include <string>
-#include <fstream>
 #include "Atendente.h"
 #include "Cliente.h"
 #include "Quarto.h"
@@ -30,40 +29,42 @@ class Reserva{
         bool confirmada; // Só fica true depois de pagar a entrada
         bool cancelada;
 
-        double arredondar(double valor);
+        double arredondar(double valor) const;
 
     public:
 
         Reserva(int id, Atendente atendente, Cliente cliente, std::string localidade, Quarto quarto, Data dataCheckin, int numeroDiarias, DescontoStrategy* desconto);
 
         // Getters
-        
-        int getId();
-        Atendente getAtendente();
-        Cliente getCliente();
-        std::string getLocalidade();
-        Quarto getQuarto();
-        Data getDataCheckin();
-        int getNumeroDiarias();
-        DescontoStrategy* getDesconto();
-        double getValorSemDesconto();
-        double getValorDesconto();
-        double getValorTotal();
-        double getValorEntrada();
-        bool getConfirmada();
-        bool getCancelada();
-        std::string getStatus();
+
+        int getId() const;
+        Atendente getAtendente() const;
+        Cliente getCliente() const;
+        std::string getLocalidade() const;
+        Quarto getQuarto() const;
+        Data getDataCheckin() const;
+        Data getDataCheckout() const; // Check-in + número de diárias
+        int getNumeroDiarias() const;
+        DescontoStrategy* getDesconto() const;
+        double getValorSemDesconto() const;
+        double getValorDesconto() const;
+        double getValorTotal() const;
+        double getValorEntrada() const;
+        bool getConfirmada() const;
+        bool getCancelada() const;
+        bool getPendente() const;
+        std::string getStatus() const;
 
         void confirmar();
         void cancelar();
 
-        bool ocupaQuarto(std::string localidade, std::string tipoQuarto, Data checkin, int diarias);
+        bool ocupaQuarto(std::string localidade, std::string tipoQuarto, Data checkin, int diarias) const;
 
-        std::string gerarResumo(); // Retorna o resumo como string para exibir na interface gráfica
+        std::string gerarResumo() const; // Resumo completo da reserva para mostrar na interface
 
-        void exibirResumo();
+        std::string gerarLinhaCsv() const; // Uma linha do arquivo reservas.csv
 
-        void salvarNoArquivo(std::ofstream& arquivo);
+        static std::string gerarCabecalhoCsv();
 
 };
 

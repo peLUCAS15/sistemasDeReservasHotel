@@ -3,8 +3,9 @@
 
 #include <string>
 
-// Padrão Strategy 
-// um ponteiro pra classe base. Pra criar um desconto novo é só criar outra filha.
+// Padrão Strategy
+// A reserva só conhece um ponteiro pra classe base. Pra criar um desconto novo é só criar outra filha
+// e cadastrar no controlador, sem mexer na lógica de reserva.
 
 class DescontoStrategy{ // Classe abstrata
 
@@ -12,9 +13,9 @@ class DescontoStrategy{ // Classe abstrata
 
         virtual ~DescontoStrategy() {}
 
-        virtual double calcularDesconto(double valor) = 0;
+        virtual double calcularDesconto(double valor) const = 0;
 
-        virtual std::string getNome() = 0;
+        virtual std::string getNome() const = 0;
 
 };
 
@@ -24,9 +25,9 @@ class SemDesconto : public DescontoStrategy{
 
     public:
 
-        double calcularDesconto(double valor) override;
+        double calcularDesconto(double valor) const override;
 
-        std::string getNome() override;
+        std::string getNome() const override;
 
 };
 
@@ -36,9 +37,9 @@ class DescontoVIP : public DescontoStrategy{
 
     public:
 
-        double calcularDesconto(double valor) override;
+        double calcularDesconto(double valor) const override;
 
-        std::string getNome() override;
+        std::string getNome() const override;
 
 };
 
@@ -48,9 +49,9 @@ class DescontoBaixaTemporada : public DescontoStrategy{
 
     public:
 
-        double calcularDesconto(double valor) override;
+        double calcularDesconto(double valor) const override;
 
-        std::string getNome() override;
+        std::string getNome() const override;
 
 };
 
@@ -60,9 +61,9 @@ class DescontoFeriado : public DescontoStrategy{
 
     public:
 
-        double calcularDesconto(double valor) override;
+        double calcularDesconto(double valor) const override;
 
-        std::string getNome() override;
+        std::string getNome() const override;
 
 };
 

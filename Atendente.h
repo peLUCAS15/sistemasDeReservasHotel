@@ -2,8 +2,9 @@
 #define ATENDENTE_H
 
 #include <string>
+#include "Pessoa.h"
 
-class Atendente{
+class Atendente : public Pessoa{
 
     private:
 
@@ -13,11 +14,15 @@ class Atendente{
     public:
 
         Atendente();
-        Atendente(std::string login, std::string senha);
+        Atendente(std::string login, std::string senha, std::string nome);
 
-        std::string getLogin();
+        std::string getLogin() const;
 
-        bool autenticar(std::string login, std::string senha);
+        bool autenticar(std::string login, std::string senha) const;
+
+        std::string getPapel() const override;
+
+        std::string getIdentificacao() const override;
 
 };
 

@@ -8,12 +8,14 @@ namespace Ui {
 class TelaPagamento;
 }
 
+// Tela de confirmação do pagamento da entrada (abre a partir da listagem)
+
 class TelaPagamento : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit TelaPagamento(QWidget *parent = nullptr);
+    explicit TelaPagamento(int idReserva, QWidget *parent = nullptr);
     ~TelaPagamento() override;
 
 private slots:
@@ -23,7 +25,7 @@ private slots:
 private:
     Ui::TelaPagamento *ui;
     ControladorReservas *controlador;
-    void atualizarLista();
+    int idReserva;
 };
 
 #endif // TELAPAGAMENTO_H

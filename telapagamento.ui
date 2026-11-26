@@ -1,160 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>TelaPagamento</class>
- <widget class="QDialog" name="TelaPagamento">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>650</width>
-    <height>520</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Pagar Entrada e Confirmar Reserva - Rede de Hoteis Paradise</string>
-  </property>
-  <widget class="QLabel" name="labelTitulo">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>15</y>
-     <width>610</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <pointsize>13</pointsize>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
-   </property>
-   <property name="text">
-    <string>PAGAR ENTRADA (1/3) E CONFIRMAR RESERVA</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="labelLista">
-   <property name="geometry">
-    <rect>
-     <x>25</x>
-     <y>55</y>
-     <width>300</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>Reservas Cadastradas:</string>
-   </property>
-  </widget>
-  <widget class="QTextEdit" name="textEditReservas">
-   <property name="geometry">
-    <rect>
-     <x>25</x>
-     <y>80</y>
-     <width>600</width>
-     <height>150</height>
-    </rect>
-   </property>
-   <property name="readOnly">
-    <bool>true</bool>
-   </property>
-  </widget>
-  <widget class="QLabel" name="labelId">
-   <property name="geometry">
-    <rect>
-     <x>25</x>
-     <y>245</y>
-     <width>240</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Numero (#ID) da Reserva para Pagar:</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="lineEditIdReserva">
-   <property name="geometry">
-    <rect>
-     <x>265</x>
-     <y>245</y>
-     <width>90</width>
-     <height>32</height>
-    </rect>
-   </property>
-   <property name="placeholderText">
-    <string>Ex: 1</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="pushButtonPagar">
-   <property name="geometry">
-    <rect>
-     <x>370</x>
-     <y>243</y>
-     <width>140</width>
-     <height>36</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>PAGAR ENTRADA</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="pushButtonVoltar">
-   <property name="geometry">
-    <rect>
-     <x>520</x>
-     <y>243</y>
-     <width>105</width>
-     <height>36</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Voltar</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="labelResultado">
-   <property name="geometry">
-    <rect>
-     <x>25</x>
-     <y>290</y>
-     <width>300</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>Comprovante e Avisos do Sistema:</string>
-   </property>
-  </widget>
-  <widget class="QTextEdit" name="textEditResultado">
-   <property name="geometry">
-    <rect>
-     <x>25</x>
-     <y>315</y>
-     <width>600</width>
-     <height>185</height>
-    </rect>
-   </property>
-   <property name="readOnly">
-    <bool>true</bool>
-   </property>
-  </widget>
- </widget>
+<widget class="QDialog" name="TelaPagamento">
+<property name="geometry"><rect><x>0</x><y>0</y><width>560</width><height>640</height></rect></property>
+<property name="minimumSize"><size><width>540</width><height>600</height></size></property>
+<property name="windowTitle"><string>Registrar pagamento - Rede de Hotéis Paradise</string></property>
+<layout class="QVBoxLayout" name="verticalLayoutPagamento">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>28</number></property>
+<property name="topMargin"><number>24</number></property>
+<property name="rightMargin"><number>28</number></property>
+<property name="bottomMargin"><number>22</number></property>
+<item><widget class="QLabel" name="labelTitulo">
+<property name="text"><string>Registrar pagamento da entrada</string></property>
+</widget></item>
+<item><widget class="QLabel" name="labelSubtitulo">
+<property name="text"><string>Confira os dados da reserva antes de confirmar.</string></property>
+<property name="papel" stdset="0"><string>dica</string></property>
+</widget></item>
+<item><widget class="QTextEdit" name="textEditResumo">
+<property name="readOnly"><bool>true</bool></property>
+</widget></item>
+<item><widget class="QLabel" name="labelEntrada">
+<property name="alignment"><set>Qt::AlignCenter</set></property>
+<property name="text"><string></string></property>
+<property name="papel" stdset="0"><string>destaque</string></property>
+</widget></item>
+<item><widget class="QLabel" name="labelAviso">
+<property name="wordWrap"><bool>true</bool></property>
+<property name="text"><string></string></property>
+<property name="papel" stdset="0"><string>aviso</string></property>
+</widget></item>
+<item><layout class="QHBoxLayout" name="horizontalLayoutBotoes">
+<property name="spacing"><number>10</number></property>
+<item><widget class="QPushButton" name="pushButtonPagar">
+<property name="default"><bool>true</bool></property>
+<property name="autoDefault"><bool>true</bool></property>
+<property name="text"><string>Confirmar pagamento</string></property>
+<property name="papel" stdset="0"><string>sucesso</string></property>
+</widget></item>
+<item><spacer name="spacerBotoes"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="pushButtonVoltar">
+<property name="text"><string>Cancelar</string></property>
+</widget></item>
+</layout></item>
+</layout>
+</widget>
+
  <resources/>
  <connections/>
 </ui>

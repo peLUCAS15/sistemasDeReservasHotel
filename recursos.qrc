@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/recursos">
+        <file>recursos/seta_baixo.png</file>
+        <file>recursos/seta_baixo@2x.png</file>
+        <file>recursos/seta_cima.png</file>
+        <file>recursos/seta_cima@2x.png</file>
+        <file>recursos/seta_esq.png</file>
+        <file>recursos/seta_esq@2x.png</file>
+        <file>recursos/seta_dir.png</file>
+        <file>recursos/seta_dir@2x.png</file>
+        <file>recursos/check.png</file>
+        <file>recursos/check@2x.png</file>
+    </qresource>
+</RCC>

@@ -1,222 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>TelaConsulta</class>
- <widget class="QDialog" name="TelaConsulta">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>620</width>
-    <height>460</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Consultar Disponibilidade - Rede de Hoteis Paradise</string>
-  </property>
-  <widget class="QLabel" name="labelTitulo">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>15</y>
-     <width>580</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <pointsize>13</pointsize>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
-   </property>
-   <property name="text">
-    <string>CONSULTAR DISPONIBILIDADE DE QUARTOS</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="labelLocalidade">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>65</y>
-     <width>130</width>
-     <height>25</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Localidade do Hotel:</string>
-   </property>
-  </widget>
-  <widget class="QComboBox" name="comboBoxLocalidade">
-   <property name="geometry">
-    <rect>
-     <x>170</x>
-     <y>65</y>
-     <width>220</width>
-     <height>28</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="labelData">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>105</y>
-     <width>140</width>
-     <height>25</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Check-in (DD/MM/AAAA):</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="lineEditDia">
-   <property name="geometry">
-    <rect>
-     <x>170</x>
-     <y>105</y>
-     <width>50</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>10</string>
-   </property>
-   <property name="placeholderText">
-    <string>DD</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="lineEditMes">
-   <property name="geometry">
-    <rect>
-     <x>230</x>
-     <y>105</y>
-     <width>50</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>12</string>
-   </property>
-   <property name="placeholderText">
-    <string>MM</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="lineEditAno">
-   <property name="geometry">
-    <rect>
-     <x>290</x>
-     <y>105</y>
-     <width>75</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>2026</string>
-   </property>
-   <property name="placeholderText">
-    <string>AAAA</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="labelDiarias">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>145</y>
-     <width>130</width>
-     <height>25</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Numero de Diarias:</string>
-   </property>
-  </widget>
-  <widget class="QSpinBox" name="spinBoxDiarias">
-   <property name="geometry">
-    <rect>
-     <x>170</x>
-     <y>145</y>
-     <width>80</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="minimum">
-    <number>1</number>
-   </property>
-   <property name="maximum">
-    <number>365</number>
-   </property>
-   <property name="value">
-    <number>3</number>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="pushButtonConsultar">
-   <property name="geometry">
-    <rect>
-     <x>410</x>
-     <y>65</y>
-     <width>180</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>CONSULTAR</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="pushButtonVoltar">
-   <property name="geometry">
-    <rect>
-     <x>410</x>
-     <y>125</y>
-     <width>180</width>
-     <height>45</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Voltar ao Menu</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="labelResultado">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>190</y>
-     <width>250</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="text">
-    <string>Resultado da Disponibilidade:</string>
-   </property>
-  </widget>
-  <widget class="QTextEdit" name="textEditResultado">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>215</y>
-     <width>560</width>
-     <height>220</height>
-    </rect>
-   </property>
-   <property name="readOnly">
-    <bool>true</bool>
-   </property>
-   <property name="placeholderText">
-    <string>Clique em CONSULTAR para verificar a disponibilidade dos quartos na localidade e periodo escolhidos.</string>
-   </property>
-  </widget>
- </widget>
+<widget class="QDialog" name="TelaConsulta">
+<property name="geometry"><rect><x>0</x><y>0</y><width>820</width><height>680</height></rect></property>
+<property name="minimumSize"><size><width>780</width><height>640</height></size></property>
+<property name="windowTitle"><string>Consultar disponibilidade - Rede de Hotéis Paradise</string></property>
+<layout class="QVBoxLayout" name="verticalLayoutConsulta">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>28</number></property>
+<property name="topMargin"><number>24</number></property>
+<property name="rightMargin"><number>28</number></property>
+<property name="bottomMargin"><number>22</number></property>
+<item><widget class="QLabel" name="labelTitulo">
+<property name="text"><string>Consultar disponibilidade</string></property>
+</widget></item>
+<item><widget class="QGroupBox" name="groupBoxPeriodo">
+<property name="title"><string>Unidade, quarto e período</string></property>
+<layout class="QGridLayout" name="gridLayoutPeriodo">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>18</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>18</number></property>
+<property name="bottomMargin"><number>16</number></property>
+<item row="0" column="0"><widget class="QLabel" name="labelLocalidade">
+<property name="text"><string>Localidade</string></property>
+</widget></item>
+<item row="0" column="1"><widget class="QComboBox" name="comboBoxLocalidade">
+</widget></item>
+<item row="0" column="2"><widget class="QLabel" name="labelQuarto">
+<property name="text"><string>Tipo de quarto</string></property>
+</widget></item>
+<item row="0" column="3"><widget class="QComboBox" name="comboBoxQuarto">
+</widget></item>
+<item row="1" column="0"><widget class="QLabel" name="labelCheckin">
+<property name="text"><string>Check-in</string></property>
+</widget></item>
+<item row="1" column="1"><widget class="QDateEdit" name="dateEditCheckin">
+<property name="calendarPopup"><bool>true</bool></property>
+<property name="displayFormat"><string>dd/MM/yyyy</string></property>
+</widget></item>
+<item row="1" column="2"><widget class="QLabel" name="labelDiarias">
+<property name="text"><string>Número de diárias</string></property>
+</widget></item>
+<item row="1" column="3"><widget class="QSpinBox" name="spinBoxDiarias">
+<property name="minimum"><number>1</number></property>
+<property name="maximum"><number>30</number></property>
+<property name="value"><number>1</number></property>
+<property name="suffix"><string> diária(s)</string></property>
+</widget></item>
+<item row="2" column="0" colspan="4"><widget class="QLabel" name="labelCheckout">
+<property name="text"><string>Check-out: -</string></property>
+<property name="papel" stdset="0"><string>dica</string></property>
+</widget></item>
+</layout>
+</widget></item>
+<item><layout class="QHBoxLayout" name="horizontalLayoutBotoes">
+<property name="spacing"><number>10</number></property>
+<item><widget class="QPushButton" name="pushButtonConsultar">
+<property name="text"><string>Consultar</string></property>
+<property name="papel" stdset="0"><string>primario</string></property>
+</widget></item>
+<item><widget class="QPushButton" name="pushButtonReservar">
+<property name="enabled"><bool>false</bool></property>
+<property name="text"><string>Reservar este quarto</string></property>
+<property name="papel" stdset="0"><string>sucesso</string></property>
+</widget></item>
+<item><spacer name="spacerBotoes"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="pushButtonVoltar">
+<property name="text"><string>Voltar</string></property>
+</widget></item>
+</layout></item>
+<item><widget class="QLabel" name="labelResultado">
+<property name="wordWrap"><bool>true</bool></property>
+<property name="text"><string>Escolha os dados acima e clique em Consultar.</string></property>
+<property name="papel" stdset="0"><string>resultado</string></property>
+</widget></item>
+<item><widget class="QLabel" name="labelTabela">
+<property name="text"><string>Situação de todos os quartos da unidade no período</string></property>
+<property name="papel" stdset="0"><string>secao</string></property>
+</widget></item>
+<item><widget class="QTableWidget" name="tableWidgetQuartos">
+</widget></item>
+</layout>
+</widget>
+
  <resources/>
  <connections/>
 </ui>

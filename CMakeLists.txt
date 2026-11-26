@@ -5,6 +5,8 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
 qt_standard_project_setup()
 
+set(CMAKE_AUTORCC ON) # Compila o recursos.qrc (setas dos campos)
+
 qt_add_executable(sistemasDeReservaHotel
     WIN32 MACOSX_BUNDLE
     main.cpp
@@ -26,16 +28,31 @@ qt_add_executable(sistemasDeReservaHotel
     telalistagem.cpp
     telalistagem.h
     telalistagem.ui
+    recursos.qrc
+    Estilo.h
+    Estilo.cpp
+    FabricaTelas.h
+    FabricaTelas.cpp
+    Pessoa.h
+    Pessoa.cpp
     Atendente.h
     Atendente.cpp
     Cliente.h
     Cliente.cpp
+    CadastroAtendentes.h
+    CadastroAtendentes.cpp
+    RepositorioClientes.h
+    RepositorioClientes.cpp
     Data.h
     Data.cpp
     Quarto.h
     Quarto.cpp
     DescontoStrategy.h
     DescontoStrategy.cpp
+    Formatador.h
+    Formatador.cpp
+    Excecoes.h
+    ObservadorReservas.h
     Reserva.h
     Reserva.cpp
     ControladorReservas.h

@@ -10,14 +10,14 @@ Quarto::Quarto(std::string tipo, std::string descricao, double valorDiaria){
 
 }
 
-std::string Quarto::getTipo(){
+std::string Quarto::getTipo() const{
     return tipo;
 }
 
-std::string Quarto::getDescricao(){
+std::string Quarto::getDescricao() const{
     return descricao;
 }
 
-double Quarto::getValorDiaria(){
+double Quarto::getValorDiaria() const{
     return valorDiaria;
 }

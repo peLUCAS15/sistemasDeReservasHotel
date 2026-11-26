@@ -1,7 +1,6 @@
 #ifndef DATA_H
 #define DATA_H
 
-#include <fstream>
 #include <string>
 
 class Data{
@@ -12,9 +11,9 @@ class Data{
         int mes;
         int ano;
 
-        bool bissexto();
+        bool bissexto() const;
 
-        int diasDoMes(int m);
+        int diasDoMes(int m) const;
 
     public:
 
@@ -22,20 +21,30 @@ class Data{
         Data(int dia, int mes, int ano);
 
         // Getters
-        
-        int getDia();
-        int getMes();
-        int getAno();
 
-        bool valida();
+        int getDia() const;
+        int getMes() const;
+        int getAno() const;
 
-        int emDias(); // Transforma a data em número de dias pra poder comparar
+        bool valida() const;
 
-        std::string formatar(); // Retorna a data como string (DD/MM/AAAA) para a interface
+        int emDias() const; // Transforma a data em número de dias pra poder comparar
 
-        void exibir();
+        int diasNoMes() const; // Quantos dias tem o mês dessa data
 
-        void escrever(std::ofstream& arquivo);
+        Data somarDias(int quantidade) const; // Ex: check-in + diárias = check-out
+
+        Data somarMeses(int quantidade) const; // Sempre cai no dia 1 do mês de destino
+
+        Data primeiroDiaDoMes() const;
+
+        Data ultimoDiaDoMes() const;
+
+        std::string formatar() const; // Retorna a data como string (DD/MM/AAAA) para a interface
+
+        static Data hoje(); // Data do computador
+
+        static Data deTexto(std::string texto, bool& ok); // Lê "DD/MM/AAAA" (usado ao carregar o arquivo)
 
 };
 

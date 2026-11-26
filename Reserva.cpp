@@ -1,5 +1,5 @@
 #include "Reserva.h"
-#include <iostream>
+#include "Formatador.h"
 #include <sstream>
 
 // Construtor
@@ -23,71 +23,79 @@ Reserva::Reserva(int id, Atendente atendente, Cliente cliente, std::string local
 
 // Arredonda pra 2 casas (ex: 66.6666 -> 66.67)
 
-double Reserva::arredondar(double valor){
+double Reserva::arredondar(double valor) const{
 
-    return (int)(valor * 100 + 0.5) / 100.0;
+    return (long long)(valor * 100 + 0.5) / 100.0;
 
 }
 
 // Getters
 
-int Reserva::getId(){
+int Reserva::getId() const{
     return id;
 }
 
-Atendente Reserva::getAtendente(){
+Atendente Reserva::getAtendente() const{
     return atendente;
 }
 
-Cliente Reserva::getCliente(){
+Cliente Reserva::getCliente() const{
     return cliente;
 }
 
-std::string Reserva::getLocalidade(){
+std::string Reserva::getLocalidade() const{
     return localidade;
 }
 
-Quarto Reserva::getQuarto(){
+Quarto Reserva::getQuarto() const{
     return quarto;
 }
 
-Data Reserva::getDataCheckin(){
+Data Reserva::getDataCheckin() const{
     return dataCheckin;
 }
 
-int Reserva::getNumeroDiarias(){
+Data Reserva::getDataCheckout() const{
+    return dataCheckin.somarDias(numeroDiarias);
+}
+
+int Reserva::getNumeroDiarias() const{
     return numeroDiarias;
 }
 
-DescontoStrategy* Reserva::getDesconto(){
+DescontoStrategy* Reserva::getDesconto() const{
     return desconto;
 }
 
-double Reserva::getValorSemDesconto(){
+double Reserva::getValorSemDesconto() const{
     return valorSemDesconto;
 }
 
-double Reserva::getValorDesconto(){
+double Reserva::getValorDesconto() const{
     return valorDesconto;
 }
 
-double Reserva::getValorTotal(){
+double Reserva::getValorTotal() const{
     return valorTotal;
 }
 
-double Reserva::getValorEntrada(){
+double Reserva::getValorEntrada() const{
     return valorEntrada;
 }
 
-bool Reserva::getConfirmada(){
+bool Reserva::getConfirmada() const{
     return confirmada;
 }
 
-bool Reserva::getCancelada(){
+bool Reserva::getCancelada() const{
     return cancelada;
 }
 
-std::string Reserva::getStatus(){
+bool Reserva::getPendente() const{
+    return !confirmada && !cancelada;
+}
+
+std::string Reserva::getStatus() const{
 
     if (cancelada){
 
@@ -99,7 +107,7 @@ std::string Reserva::getStatus(){
         return "Confirmada";
     }
 
-    return "Pendente de confirmacao";
+    return "Pendente de confirmação";
 
 }
 
@@ -112,8 +120,9 @@ void Reserva::cancelar(){
 }
 
 // Vê se essa reserva usa o mesmo quarto, no mesmo hotel, em algum dia do período
+// O dia do check-out não conta (o quarto fica livre pra quem entra nesse dia)
 
-bool Reserva::ocupaQuarto(std::string localidade, std::string tipoQuarto, Data checkin, int diarias){
+bool Reserva::ocupaQuarto(std::string localidade, std::string tipoQuarto, Data checkin, int diarias) const{
 
     if (this->localidade != localidade || quarto.getTipo() != tipoQuarto){
 
@@ -130,74 +139,59 @@ bool Reserva::ocupaQuarto(std::string localidade, std::string tipoQuarto, Data c
 
 }
 
-std::string Reserva::gerarResumo(){
+std::string Reserva::gerarResumo() const{
 
     std::ostringstream texto;
 
-    texto << "========================================================\n";
-    texto << "                 RESUMO DA RESERVA #" << id << "\n";
-    texto << "========================================================\n";
-    texto << " Atendente:  " << atendente.getLogin() << "\n";
-    texto << " Cliente:    " << cliente.getNome() << "\n";
-    texto << " CPF:        " << cliente.getCpf() << "\n";
-    texto << " Localidade: " << localidade << "\n";
-    texto << " Quarto:     " << quarto.getTipo() << " (R$ " << quarto.getValorDiaria() << " a diaria)\n";
-    texto << " Check-in:   " << dataCheckin.formatar() << "\n";
-    texto << " Diarias:    " << numeroDiarias << "\n";
-    texto << " Desconto:   " << desconto->getNome() << "\n";
-    texto << "--------------------------------------------------------\n";
-    texto << " Valor sem desconto: R$ " << valorSemDesconto << "\n";
-    texto << " Desconto:           R$ " << valorDesconto << "\n";
-    texto << " Valor total:        R$ " << valorTotal << "\n";
-    texto << " Entrada (1/3):      R$ " << valorEntrada << "\n";
-    texto << " Status:             " << getStatus() << "\n";
-    texto << "========================================================";
+    texto << "RESERVA #" << id << "\n";
+    texto << "------------------------------------------------\n";
+    texto << "Atendente:   " << atendente.getNome() << " (" << atendente.getLogin() << ")\n";
+    texto << "Cliente:     " << cliente.getNome() << "\n";
+    texto << "CPF:         " << cliente.getCpf() << "\n";
+    texto << "Localidade:  " << localidade << "\n";
+    texto << "Quarto:      " << quarto.getTipo() << " (" << Formatador::moeda(quarto.getValorDiaria()) << " a diária)\n";
+    texto << "Check-in:    " << dataCheckin.formatar() << "\n";
+    texto << "Check-out:   " << getDataCheckout().formatar() << "\n";
+    texto << "Diárias:     " << numeroDiarias << "\n";
+    texto << "Desconto:    " << desconto->getNome() << "\n";
+    texto << "------------------------------------------------\n";
+    texto << "Valor sem desconto:  " << Formatador::moeda(valorSemDesconto) << "\n";
+    texto << "Desconto aplicado:   " << Formatador::moeda(valorDesconto) << "\n";
+    texto << "Valor total:         " << Formatador::moeda(valorTotal) << "\n";
+    texto << "Entrada (1/3):       " << Formatador::moeda(valorEntrada) << "\n";
+    texto << "------------------------------------------------\n";
+    texto << "Status:      " << getStatus();
 
     return texto.str();
 
 }
 
-void Reserva::exibirResumo(){
+std::string Reserva::gerarCabecalhoCsv(){
 
-    std::cout << "\n========================================================" << std::endl;
-    std::cout << "                 RESUMO DA RESERVA #" << id << std::endl;
-    std::cout << "========================================================" << std::endl;
-    std::cout << " Atendente:  " << atendente.getLogin() << std::endl;
-    std::cout << " Cliente:    " << cliente.getNome() << std::endl;
-    std::cout << " CPF:        " << cliente.getCpf() << std::endl;
-    std::cout << " Localidade: " << localidade << std::endl;
-    std::cout << " Quarto:     " << quarto.getTipo() << " (R$ " << quarto.getValorDiaria() << " a diaria)" << std::endl;
-    std::cout << " Check-in:   ";
-    dataCheckin.exibir();
-    std::cout << std::endl;
-    std::cout << " Diarias:    " << numeroDiarias << std::endl;
-    std::cout << " Desconto:   " << desconto->getNome() << std::endl;
-    std::cout << "--------------------------------------------------------" << std::endl;
-    std::cout << " Valor sem desconto: R$ " << valorSemDesconto << std::endl;
-    std::cout << " Desconto:           R$ " << valorDesconto << std::endl;
-    std::cout << " Valor total:        R$ " << valorTotal << std::endl;
-    std::cout << " Entrada (1/3):      R$ " << valorEntrada << std::endl;
-    std::cout << " Status:             " << getStatus() << std::endl;
-    std::cout << "========================================================" << std::endl;
+    return "id;atendente;cliente;cpf;localidade;quarto;checkin;checkout;diarias;desconto;valor_sem_desconto;valor_desconto;valor_total;entrada;status";
 
 }
 
-void Reserva::salvarNoArquivo(std::ofstream& arquivo){
+std::string Reserva::gerarLinhaCsv() const{
 
-    arquivo << "Reserva #" << id << std::endl;
-    arquivo << "  Atendente:     " << atendente.getLogin() << std::endl;
-    arquivo << "  Cliente:       " << cliente.getNome() << std::endl;
-    arquivo << "  CPF:           " << cliente.getCpf() << std::endl;
-    arquivo << "  Localidade:    " << localidade << std::endl;
-    arquivo << "  Quarto:        " << quarto.getTipo() << " (R$ " << quarto.getValorDiaria() << " a diaria)" << std::endl;
-    arquivo << "  Check-in:      ";
-    dataCheckin.escrever(arquivo);
-    arquivo << std::endl;
-    arquivo << "  Diarias:       " << numeroDiarias << std::endl;
-    arquivo << "  Desconto:      " << desconto->getNome() << std::endl;
-    arquivo << "  Valor total:   R$ " << valorTotal << std::endl;
-    arquivo << "  Entrada (1/3): R$ " << valorEntrada << std::endl;
-    arquivo << "  Status:        " << getStatus() << std::endl;
-    arquivo << "--------------------------------------------------------" << std::endl;
+    std::ostringstream linha;
+
+    linha << id << ";";
+    linha << Formatador::limparCampoCsv(atendente.getLogin()) << ";";
+    linha << Formatador::limparCampoCsv(cliente.getNome()) << ";";
+    linha << cliente.getCpf() << ";";
+    linha << localidade << ";";
+    linha << quarto.getTipo() << ";";
+    linha << dataCheckin.formatar() << ";";
+    linha << getDataCheckout().formatar() << ";";
+    linha << numeroDiarias << ";";
+    linha << desconto->getNome() << ";";
+    linha << Formatador::decimal(valorSemDesconto) << ";";
+    linha << Formatador::decimal(valorDesconto) << ";";
+    linha << Formatador::decimal(valorTotal) << ";";
+    linha << Formatador::decimal(valorEntrada) << ";";
+    linha << getStatus();
+
+    return linha.str();
 
 }

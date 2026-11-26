@@ -2,8 +2,8 @@
 #define TELALOGIN_H
 
 #include <QDialog>
-#include <vector>
 #include "Atendente.h"
+#include "CadastroAtendentes.h"
 
 namespace Ui {
 class TelaLogin;
@@ -17,14 +17,15 @@ public:
     explicit TelaLogin(QWidget *parent = nullptr);
     ~TelaLogin() override;
 
-    Atendente getAtendenteLogado();
+    Atendente getAtendenteLogado() const;
 
 private slots:
     void on_pushButtonEntrar_clicked();
+    void on_checkBoxMostrarSenha_toggled(bool marcado);
 
 private:
     Ui::TelaLogin *ui;
-    std::vector<Atendente> atendentes;
+    CadastroAtendentes cadastro;
     Atendente atendenteLogado;
 };
 

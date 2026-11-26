@@ -1,187 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>540</width>
-    <height>480</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Rede de Hoteis Paradise - Menu Principal</string>
-  </property>
-  <widget class="QWidget" name="centralwidget">
-   <widget class="QLabel" name="labelTitulo">
-    <property name="geometry">
-     <rect>
-      <x>30</x>
-      <y>20</y>
-      <width>480</width>
-      <height>35</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>15</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="alignment">
-     <set>Qt::AlignmentFlag::AlignCenter</set>
-    </property>
-    <property name="text">
-     <string>REDE DE HOTEIS PARADISE</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="labelAtendente">
-    <property name="geometry">
-     <rect>
-      <x>30</x>
-      <y>60</y>
-      <width>480</width>
-      <height>25</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>11</pointsize>
-     </font>
-    </property>
-    <property name="alignment">
-     <set>Qt::AlignmentFlag::AlignCenter</set>
-    </property>
-    <property name="text">
-     <string>Atendente logado: atendente1</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonConsultar">
-    <property name="geometry">
-     <rect>
-      <x>110</x>
-      <y>105</y>
-      <width>320</width>
-      <height>42</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="text">
-     <string>1 - Consultar Disponibilidade</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonReservar">
-    <property name="geometry">
-     <rect>
-      <x>110</x>
-      <y>157</y>
-      <width>320</width>
-      <height>42</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="text">
-     <string>2 - Realizar Reserva</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonPagar">
-    <property name="geometry">
-     <rect>
-      <x>110</x>
-      <y>209</y>
-      <width>320</width>
-      <height>42</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="text">
-     <string>3 - Pagar Entrada (Confirmar Reserva)</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonListar">
-    <property name="geometry">
-     <rect>
-      <x>110</x>
-      <y>261</y>
-      <width>320</width>
-      <height>42</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="text">
-     <string>4 - Listar Reservas</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonTrocarAtendente">
-    <property name="geometry">
-     <rect>
-      <x>110</x>
-      <y>313</y>
-      <width>320</width>
-      <height>42</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-     </font>
-    </property>
-    <property name="text">
-     <string>5 - Trocar de Atendente</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButtonSair">
-    <property name="geometry">
-     <rect>
-      <x>110</x>
-      <y>365</y>
-      <width>320</width>
-      <height>42</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-     </font>
-    </property>
-    <property name="text">
-     <string>0 - Sair e Gerar Arquivo (reservas.txt)</string>
-    </property>
-   </widget>
-  </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>540</width>
-     <height>21</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QStatusBar" name="statusbar"/>
- </widget>
+<widget class="QMainWindow" name="MainWindow">
+<property name="geometry"><rect><x>0</x><y>0</y><width>560</width><height>520</height></rect></property>
+<property name="minimumSize"><size><width>520</width><height>480</height></size></property>
+<property name="windowTitle"><string>Rede de Hotéis Paradise - Menu principal</string></property>
+<widget class="QWidget" name="centralwidget">
+<layout class="QVBoxLayout" name="verticalLayoutPrincipal">
+<property name="spacing"><number>0</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QFrame" name="frameCabecalho">
+<property name="papel" stdset="0"><string>cabecalho</string></property>
+<layout class="QVBoxLayout" name="verticalLayoutCabecalho">
+<property name="spacing"><number>4</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>22</number></property>
+<item><widget class="QLabel" name="labelTitulo">
+<property name="alignment"><set>Qt::AlignCenter</set></property>
+<property name="text"><string>Rede de Hotéis Paradise</string></property>
+</widget></item>
+<item><widget class="QLabel" name="labelAtendente">
+<property name="alignment"><set>Qt::AlignCenter</set></property>
+<property name="text"><string>Atendente: atendente1</string></property>
+<property name="papel" stdset="0"><string>cabecalhoTexto</string></property>
+</widget></item>
+<item><widget class="QLabel" name="labelResumoReservas">
+<property name="alignment"><set>Qt::AlignCenter</set></property>
+<property name="text"><string>Nenhuma reserva registrada</string></property>
+<property name="papel" stdset="0"><string>cabecalhoTexto</string></property>
+</widget></item>
+</layout>
+</widget></item>
+<item><layout class="QVBoxLayout" name="verticalLayoutBotoes">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>60</number></property>
+<property name="topMargin"><number>26</number></property>
+<property name="rightMargin"><number>60</number></property>
+<property name="bottomMargin"><number>26</number></property>
+<item><widget class="QPushButton" name="pushButtonConsultar">
+<property name="text"><string>Consultar disponibilidade</string></property>
+<property name="papel" stdset="0"><string>grande</string></property>
+</widget></item>
+<item><widget class="QPushButton" name="pushButtonReservar">
+<property name="text"><string>Realizar reserva</string></property>
+<property name="papel" stdset="0"><string>grande</string></property>
+</widget></item>
+<item><widget class="QPushButton" name="pushButtonListar">
+<property name="text"><string>Listar reservas</string></property>
+<property name="papel" stdset="0"><string>grande</string></property>
+</widget></item>
+<item><spacer name="spacerBotoes"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="pushButtonSair">
+<property name="text"><string>Sair do sistema</string></property>
+<property name="papel" stdset="0"><string>perigo</string></property>
+</widget></item>
+</layout></item>
+</layout>
+</widget>
+<widget class="QStatusBar" name="statusbar">
+</widget>
+</widget>
+
  <resources/>
  <connections/>
 </ui>

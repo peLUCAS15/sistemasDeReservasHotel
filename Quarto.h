@@ -16,10 +16,10 @@ class Quarto{
         Quarto(std::string tipo, std::string descricao, double valorDiaria);
 
         // Getters
-        
-        std::string getTipo();
-        std::string getDescricao();
-        double getValorDiaria();
+
+        std::string getTipo() const;
+        std::string getDescricao() const;
+        double getValorDiaria() const;
 
 };
 
