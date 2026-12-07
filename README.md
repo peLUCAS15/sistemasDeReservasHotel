@@ -228,4 +228,8 @@ cmake --build build
 Projeto desenvolvido na disciplina de **Programação Orientada a Objetos** na **UTFPR** *(Universidade Tecnológica Federal do Paraná)*:
 
 * **Lucas Peluca**
+ - Linkedin: https://www.linkedin.com/in/lucaspeluca/
+ - Github: https://github.com/peLUCAS15
 * **Matheus Pardinho**
+ - Linkedin: https://www.linkedin.com/in/matheus-oliveira-pardinho-10bb81226/
+ - Github: https://github.com/matheusopardinho2006
